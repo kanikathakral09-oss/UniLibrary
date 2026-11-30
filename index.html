@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="description" content="UniLibrary - Book your seat with your slots. Reserve library seats and rooms easily.">
+<meta name="application-name" content="UniLibrary">
+<meta property="og:title" content="UniLibrary">
+<meta property="og:description" content="Book your seat with your slots.">
+<meta property="og:type" content="website">
+<title>UniLibrary - Book your seat with your slots</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="loginView" class="login hide" aria-label="UniLibrary sign in">
+  <section class="hero" aria-label="UniLibrary welcome">
+    <div class="hero-content">
+      <div class="ic" aria-hidden="true">
+        <svg viewBox="0 0 48 48" focusable="false">
+          <path d="M5 9c7-2 13-.5 19 3v23c-6-3-12-4-19-2V9Zm38 0c-7-2-13-.5-19 3v23c6-3 12-4 19-2V9Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.5"/>
+          <path d="M17 25h13v5H17zM19 30v5m9-5v5m-13-7v-7h4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+          <path d="m19 39 3 3 7-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <h1>UniLibrary</h1>
+      <p class="hint">Book your seat with your slots</p>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="signin-title">
+    <h2 id="signin-title">Sign in</h2>
+    <label for="role">I am a</label>
+    <select id="role" onchange="roleChange()"><option value="student">Student</option><option value="admin">Administrator</option></select>
+    <div id="studentFields">
+      <label for="uname">Full name</label><input id="uname" placeholder="e.g. Abhay">
+      <label for="uid">Student ID</label><input id="uid" placeholder="e.g. 12615672">
+    </div>
+    <div id="adminFields" class="hide">
+      <label for="adminUser">Admin username</label><input id="adminUser" placeholder="Admin username">
+      <label for="pw">Admin password</label><input id="pw" type="password" placeholder="Admin password">
+    </div>
+    <p id="loginErr" style="color:var(--busyb);margin:10px 0 0"></p>
+    <button class="btn" style="width:100%;margin-top:14px" onclick="login()">Enter library</button>
+    <p class="hint">Student demo: any name and ID works. Admin demo username: <b>admin</b>; password: <b>admin123</b>.</p>
+  </section>
+</main>
+
+<div id="appView" class="hide">
+  <header>
+    <h1>UniLibrary</h1>
+    <p class="app-slogan">Book your seat with your slots</p>
+    <span class="who" id="who"></span>
+    <button class="btn ghost sm" onclick="logout()">Log out</button>
+  </header>
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
